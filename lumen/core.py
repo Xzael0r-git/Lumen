@@ -41,6 +41,7 @@ DEFAULTS = {
     "mode": "video", "height": "best", "container": "mp4", "audio_fmt": "mp3", "audio_q": "best",
     "subs": False, "sub_langs": "fr,en", "embed_subs": True, "embed_thumb": False, "embed_meta": True,
     "playlist": True, "clipboard": True, "cookies": "", "ffmpeg_path": "",
+    "interface_lang": "system",
 }
 
 
