@@ -1,78 +1,138 @@
-# Lumen — interface premium pour yt-dlp
+# Lumen
 
-Application desktop **PySide6** (Windows 10/11) : coller un lien, choisir vidéo ou audio, télécharger.
+## Media Downloader
 
-## Architecture
+A modern desktop application for downloading, managing, and converting videos and audio files.
 
+### Screenshots
+
+![Lumen Home](tests/shots/1_home_empty.png)
+![Lumen Analysis](tests/shots/2_home_busy.png)
+![Lumen Results](tests/shots/3_home_info.png)
+
+### Features
+
+- **Download videos** from YouTube and other supported sites in MP4/MKV/WebM up to 4K
+- **Extract audio** as MP3, M4A, Opus, FLAC, WAV, AAC, or Vorbis
+- **Choose quality** from selected maximum resolution down to 360p
+- **Select format** and bitrate for audio conversions
+- **Embed subtitles** (SRT) or download them separately
+- **Embed thumbnails** inside media files
+- **Embed metadata** (title, author, chapters)
+- **Full playlist support** - download entire playlists from a single link
+- **Download manager** with queue, progress, speed, ETA, cancellation, and retry
+- **History** - view all past downloads with search
+- **Keyboard shortcuts** - Ctrl+L, Ctrl+Shift+V, Ctrl+Enter, Ctrl+1-4, Ctrl+O, Esc
+- **Clipboard monitoring** - discreetly detects copied links
+- **FFmpeg integration** - for stream merging, audio conversion, and subtitle embedding
+- **yt-dlp updating** - keep your downloader current with one click
+- **Cookies support** - for private videos or age-restricted content
+
+### Supported Platforms
+
+- **Windows 10/11** - Fully supported and tested
+- **Linux** - Compatibility work in progress; core engine works on Linux
+- **macOS** - Compatibility work in progress; core engine works on macOS
+
+Windows is the only platform for which pre-built releases are provided.
+
+### Installation
+
+#### Windows (recommended)
+
+Download **Lumen-Setup.exe** from the releases page. This autonomous installer:
+
+- Bundles Python, yt-dlp, and FFmpeg
+- Creates desktop shortcut and Start Menu entry
+- Installs in `%APPDATA%\Lumen` for settings and history
+- Provides uninstall via Windows "Add or remove programs"
+
+#### Manual (development)
+
+```powershell
+# Create isolated environment
+python -m venv .venv
+.\.venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Run
+python main.py
 ```
-Lumen/
-├── main.py              Point d'entrée : lance l'interface (lumen.ui.run)
-├── media.py             Analyse ffprobe : prêt pour montage vidéo (module isolé, cf. runner.py absent)
-├── lumen/
-│   ├── __init__.py      Constantes d'application
-│   ├── core.py          Moteur : réglages, historique SQLite, yt-dlp, file d'attente
-│   ├── ui.py            Interface : fenêtres, pages (Télécharger, Téléchargements, Historique, Paramètres)
-│   ├── widgets.py       Composants Qt réutilisables
-│   └── theme.py         Thème, palette, styles Qt
-├── tests/
-│   ├── test_core.py     Tests du moteur (serveur HTTP local, aucun accès à YouTube)
-│   └── ui_smoke.py      Smoke test UI hors-écran, captures dans tests/shots
-├── run.bat              Lancement : crée .venv, installe les dépendances et FFmpeg (winget)
-└── requirements.txt     PySide6-Essentials + yt-dlp[default]
+
+### Usage
+
+1. **Launch Lumen** - the home page opens with a link field
+2. **Paste a URL** - YouTube or any site supported by yt-dlp
+3. **Analyze** - Lumen detects title, thumbnail, duration, available qualities
+4. **Choose options** - video quality, audio format, subtitles, metadata, destination
+5. **Download** - monitor progress in the downloads list
+6. **Access history** - view past downloads, re-download or remove entries
+
+### Languages
+
+- **English** (default) - full interface
+- **Français** - full interface
+
+Language is detected from your system at first launch and saved for future sessions. Change anytime in Settings.
+
+### Technologies
+
+- **Python 3.14+** - core language
+- **PySide6** - Qt for Python GUI toolkit
+- **yt-dlp** - video/audio fetching library (actively maintained fork of youtube-dl)
+- **FFmpeg** - audio/video processing for conversion, merging, and subtitle embedding
+- **SQLite** - local history database
+- **JSON** - settings persistence
+
+### Development
+
+```powershell
+# Setup development environment
+python -m venv .venv
+.\.venv\Scripts\activate
+pip install -r requirements.txt
+
+# Run tests
+python -m unittest tests.test_core -v
+
+# Run UI
+python main.py
+
+# Lint / format
+# (check project setup for available tools)
 ```
 
-- **Moteur (core.py)** : les fonctions pures (`build_opts`, `run_download`, `fetch_info`, `friendly_error`)
-  ne dépendent pas de Qt ; les classes Qt sont une fine enveloppe asynchrone par-dessus.
-- **Données** : `%APPDATA%\Lumen` (réglages JSON, historique SQLite).
-- **yt-dlp + FFmpeg** : FFmpeg est requis pour fusionner vidéo+audio HD, convertir l'audio et
-  intégrer sous-titres/miniatures (PATH, dossier `ffmpeg/bin` à côté de `main.py`, ou chemin dans
-  Paramètres › Outils).
+### Compilation and Releases
 
-## Installation et développement
+The Windows installer `Lumen-Setup.exe` is built using PyInstaller to bundle the application and FFmpeg, then Inno Setup to create the installer. The build process:
 
-```bat
-run.bat            :: première exécution : crée .venv, installe dépendances + FFmpeg
-```
+1. Prepares the compilation environment
+2. Runs the test suite
+3. Compiles the application with PyInstaller
+4. Bundles FFmpeg, yt-dlp, and all resources
+5. Generates `Lumen-Setup.exe`
+6. Verifies the installed application functions correctly
 
-Manuellement :
+Source code is not distributed with the installer; only the bundled runtime and dependencies are included.
 
-```bat
-py -3 -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\python main.py
-```
+### License
 
-FFmpeg : `winget install Gyan.FFmpeg` (ou dossier local `ffmpeg\bin`).
+Lumen is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
 
-## Lancement en développement
+Lumen is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-```bat
-cd C:\Users\Informatics\Desktop\Lumen
-.venv\Scripts\pythonw main.py
-```
+You should have received a copy of the GNU General Public License along with Lumen. If not, see <https://www.gnu.org/licenses/>.
 
-## Tests
+#### Third-party licenses
 
-```bat
-.venv\Scripts\python -m unittest tests.test_core -v
-.venv\Scripts\python tests\ui_smoke.py
-```
+- **Python** - PSF License (compatible with GPL)
+- **PySide6 / Qt for Python** - LGPL-3.0 (Qt libraries provided as separate DLLs)
+- **yt-dlp** - Unlicense (public domain)
+- **FFmpeg** - varies by build; GPL or LGPL depending on configuration
 
-Les tests `Engine`/`Manager` nécessitent FFmpeg ; les tests `Pure` non.
+### Contact
 
-## Fonctionnalités
-
-- Analyse automatique du lien (miniature, titre, auteur, durée, qualité max, playlist), détection discrète du presse-papiers.
-- Vidéo MP4/MKV/WebM jusqu'à 4K, audio MP3/M4A/Opus/FLAC/WAV/AAC/Vorbis, sous-titres, miniature et métadonnées intégrées.
-- File d'attente (1–4 simultanés), progression, vitesse, ETA, annulation, réessai, historique SQLite, mise à jour de yt-dlp.
-- Raccourcis : `Ctrl+L`, `Ctrl+Maj+V`, `Ctrl+Entrée`, `Ctrl+1…4`, `Ctrl+O`, `Échap`.
-
-## Notes
-
-- YouTube évolue vite : si un téléchargement échoue, utilisez Paramètres › Outils › *Mettre à jour* (yt-dlp).
-  Certaines vidéos YouTube peuvent aussi nécessiter un runtime JavaScript (Deno) — voir la documentation yt-dlp.
-
-## Historique
-
-Projet récupéré en décembre 2026 : code source retrouvé dans l'archive d'origine, application
-compilée PyInstaller isolée. `main.py` (point d'entrée) absent de l'archive a été reconstitué.
+- **Repository**: https://github.com/Xzael0r-git/Lumen.git
+- **Issues**: Use the issue tracker on GitHub
