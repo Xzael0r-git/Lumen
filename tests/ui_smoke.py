@@ -5,6 +5,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 tmp = tempfile.mkdtemp(); os.environ["XDG_CONFIG_HOME"] = tmp
+# Isoler les données (Windows ignore XDG_CONFIG_HOME ; on patche data_dir)
+from lumen import core as _core_patch
+_core_patch.data_dir = lambda: Path(tmp)
 www = Path(tmp) / "www"; www.mkdir()
 subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=size=640x360:rate=15:duration=2", "-f", "lavfi", "-i",
                 "sine=frequency=440:duration=2", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-metadata", "title=Clip de démonstration",
