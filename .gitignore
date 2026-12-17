@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Données utilisateur et réglages
+data/
+*.db
+*.json.tmp
+
+# Ressources et sorties
+ffmpeg/
+tests/shots/
+downloads/
+
+# Fichiers de travail / résidus
+Nouveau Document texte.txt
+script auto.txt
+Thumbs.db
+.DS_Store
